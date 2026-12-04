@@ -40,6 +40,8 @@ object FreeformCloseAnimation {
         if (animator?.asBinder() == deadAnimator.asBinder()) {
             animator = null
             deathRecipient = null
+            // The launcher cannot tell anymore when recents goes away.
+            FreeformWindowManager.setHiddenForRecents(false)
         }
     }
 }
